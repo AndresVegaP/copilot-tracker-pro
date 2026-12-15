@@ -31,7 +31,7 @@ Se **instala una vez** y corre en **cualquier ventana** de VS Code, abras el rep
 ```powershell
 cd vscode-extension
 npx @vscode/vsce package --no-dependencies          # genera el .vsix
-code --install-extension ia-credits-0.1.1.vsix --force
+code --install-extension ia-credits-0.1.2.vsix --force
 ```
 
 Recarga VS Code, conéctate con **IA Credits: Conectar con GitHub** (autorización de un clic; si
@@ -44,7 +44,7 @@ Detalles completos —incluido el modo desarrollo (F5)— en
 
 ## Notas
 
-- Los feriados vienen precargados para **Chile 2026** y son editables.
+- Los feriados vienen precargados para **Chile 2026 y 2027** y son editables.
 - El consumo real se actualiza por intervalos (no es tiempo real estricto) y el endpoint
   automático de Copilot no está documentado por GitHub, así que podría cambiar.
 

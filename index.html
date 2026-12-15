@@ -306,14 +306,14 @@
     <div class="holi-body">
       <p class="holi-note">
         Solo los feriados que caen en día hábil reducen tu cupo. La lista viene precargada con los feriados
-        irrenunciables y legales de Chile 2026 — edítala libremente si necesitas otro año o un feriado regional.
+        irrenunciables y legales de Chile 2026 y 2027 — edítala libremente si necesitas otro año o un feriado regional.
       </p>
       <div class="holi-list" id="holiList"></div>
       <div class="holi-add">
         <input type="date" id="hDate" />
         <input type="text" class="name" id="hName" placeholder="Nombre del feriado" />
         <button class="btn" id="hAdd">Agregar</button>
-        <button class="btn ghost" id="hReset">Restaurar Chile 2026</button>
+        <button class="btn ghost" id="hReset">Restaurar Chile 2026–2027</button>
       </div>
     </div>
   </details>
@@ -350,7 +350,7 @@
 const STORAGE_KEY = 'ia-credits-v1';
 const DEFAULT_CREDITS = 40000;
 
-const DEFAULT_HOLIDAYS_2026 = [
+const DEFAULT_HOLIDAYS = [
   {date:'2026-01-01', name:'Año Nuevo'},
   {date:'2026-04-03', name:'Viernes Santo'},
   {date:'2026-04-04', name:'Sábado Santo'},
@@ -366,23 +366,47 @@ const DEFAULT_HOLIDAYS_2026 = [
   {date:'2026-10-31', name:'Iglesias Evangélicas'},
   {date:'2026-11-01', name:'Día de Todos los Santos'},
   {date:'2026-12-08', name:'Inmaculada Concepción'},
-  {date:'2026-12-25', name:'Navidad'}
+  {date:'2026-12-25', name:'Navidad'},
+  {date:'2027-01-01', name:'Año Nuevo'},
+  {date:'2027-03-26', name:'Viernes Santo'},
+  {date:'2027-03-27', name:'Sábado Santo'},
+  {date:'2027-05-01', name:'Día del Trabajo'},
+  {date:'2027-05-21', name:'Glorias Navales'},
+  {date:'2027-06-21', name:'Día de los Pueblos Indígenas'},
+  {date:'2027-06-28', name:'San Pedro y San Pablo'},
+  {date:'2027-07-16', name:'Virgen del Carmen'},
+  {date:'2027-08-15', name:'Asunción de la Virgen'},
+  {date:'2027-09-18', name:'Independencia'},
+  {date:'2027-09-19', name:'Glorias del Ejército'},
+  {date:'2027-10-11', name:'Encuentro de Dos Mundos'},
+  {date:'2027-10-31', name:'Iglesias Evangélicas'},
+  {date:'2027-11-01', name:'Día de Todos los Santos'},
+  {date:'2027-12-08', name:'Inmaculada Concepción'},
+  {date:'2027-12-25', name:'Navidad'}
 ];
 
 const MONTHS = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const DOW_SHORT = ['dom','lun','mar','mié','jue','vie','sáb'];
 
 /* ---------- state ---------- */
+// Agrega los feriados precargados de los años que la lista guardada no tiene,
+// para que una lista antigua (p. ej. solo 2026) no deje sin feriados el año nuevo.
+function withDefaultYears(list){
+  const years = new Set(list.map(h=>String(h && h.date).slice(0,4)));
+  const extra = DEFAULT_HOLIDAYS.filter(h=>!years.has(h.date.slice(0,4)));
+  return extra.length ? list.concat(extra).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0) : list;
+}
 function defaultState(){
   const t = new Date();
-  return { year:t.getFullYear(), month:t.getMonth(), monthCredits:{}, usage:{}, holidays:DEFAULT_HOLIDAYS_2026.slice(), vacations:[] };
+  return { year:t.getFullYear(), month:t.getMonth(), monthCredits:{}, usage:{}, holidays:DEFAULT_HOLIDAYS.slice(), vacations:[] };
 }
 function load(){
   try{
     const raw = localStorage.getItem(STORAGE_KEY);
     if(raw){
       const s = JSON.parse(raw);
-      if(!Array.isArray(s.holidays)) s.holidays = DEFAULT_HOLIDAYS_2026.slice();
+      if(!Array.isArray(s.holidays)) s.holidays = DEFAULT_HOLIDAYS.slice();
+      else s.holidays = withDefaultYears(s.holidays);
       if(!Array.isArray(s.vacations)) s.vacations = [];
       if(!s.monthCredits) s.monthCredits = {};
       if(!s.usage) s.usage = {};
@@ -725,7 +749,7 @@ document.getElementById('hAdd').addEventListener('click',()=>{
   render();
 });
 document.getElementById('hReset').addEventListener('click',()=>{
-  state.holidays=DEFAULT_HOLIDAYS_2026.slice();
+  state.holidays=DEFAULT_HOLIDAYS.slice();
   render();
 });
 document.getElementById('vacAdd').addEventListener('click',()=>{
