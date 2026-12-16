@@ -88,6 +88,15 @@ function fmt(v, dec) {
   i = i.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
   return (v < 0 ? '-' : '') + (d ? i + '.' + d : i);
 }
+// Si el usuario editó la lista de feriados, completa con los feriados que trae
+// la extensión para los años que su lista no incluye (p. ej. 2027 en una lista
+// copiada de 2026). Los años que el usuario sí definió se respetan tal cual.
+function withDefaultYears(list, defaults) {
+  const yearOf = h => String(typeof h === 'string' ? h : (h && h.date)).slice(0, 4);
+  const years = new Set((list || []).map(yearOf));
+  const extra = (defaults || []).filter(h => !years.has(yearOf(h)));
+  return extra.length ? (list || []).concat(extra) : (list || []);
+}
 function cfg() {
   const c = vscode.workspace.getConfiguration('iaCredits');
   return {
@@ -95,7 +104,7 @@ function cfg() {
     githubUsername: (c.get('githubUsername', '') || '').trim(),
     refreshIntervalSeconds: Math.max(30, c.get('refreshIntervalSeconds', 300)),
     autoFetch: c.get('autoFetch', true),
-    holidays: c.get('holidays', []),
+    holidays: withDefaultYears(c.get('holidays', []), (c.inspect('holidays') || {}).defaultValue || []),
     vacations: c.get('vacations', [])
   };
 }

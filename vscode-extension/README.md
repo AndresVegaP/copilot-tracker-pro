@@ -23,7 +23,7 @@ VS Code, abras el repo que abras (o ninguno).
 **Si ya tienes el `.vsix`:**
 
 ```powershell
-code --install-extension ia-credits-0.1.1.vsix --force
+code --install-extension ia-credits-0.1.2.vsix --force
 ```
 
 o desde la UI: *Extensiones* (`Ctrl+Shift+X`) → menú **⋯** → **Instalar desde VSIX…**
@@ -32,8 +32,8 @@ o desde la UI: *Extensiones* (`Ctrl+Shift+X`) → menú **⋯** → **Instalar d
 
 ```powershell
 cd vscode-extension
-npx @vscode/vsce package --no-dependencies      # genera ia-credits-0.1.1.vsix
-code --install-extension ia-credits-0.1.1.vsix --force
+npx @vscode/vsce package --no-dependencies      # genera ia-credits-0.1.2.vsix
+code --install-extension ia-credits-0.1.2.vsix --force
 ```
 
 Luego **recarga VS Code** (`Ctrl+Shift+P` → *Developer: Reload Window*). Verás **IA Credits**
@@ -100,7 +100,7 @@ usa `monthlyCredits` como respaldo).
 | `iaCredits.monthlyCredits` | `1500` | **Respaldo** si la API no entrega tu cupo. Con lectura automática, la extensión detecta el real (Free 200, Pro 1500, Pro+ 7000, …) y este valor se ignora. |
 | `iaCredits.refreshIntervalSeconds` | `300` | Frecuencia de refresco del consumo real. |
 | `iaCredits.autoFetch` | `true` | Intentar leer el consumo real. |
-| `iaCredits.holidays` | feriados Chile 2026 | Lista editable (solo restan los que caen en día hábil). |
+| `iaCredits.holidays` | feriados Chile 2026 y 2027 | Lista editable (solo restan los que caen en día hábil). |
 | `iaCredits.vacations` | `[]` | Tus días libres (`YYYY-MM-DD`). Solo restan los que caen en día hábil. |
 | `iaCredits.githubUsername` | `""` | Opcional; se detecta solo con token/sesión. |
 
